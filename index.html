@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OT Incident Response Companion — Sale Fish Marketing and Consulting</title>
+<meta name="description" content="A guided OT/ICS incident response companion: safety-first containment decision tree, matched playbooks, regulatory reporting deadline tracking (NERC CIP-008, TSA Pipeline), and a defensible timestamped incident record export.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="status-bar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <div>
+      <div class="brand-title">OT Incident Response Companion</div>
+      <div class="brand-text">Sale Fish Marketing and Consulting</div>
+    </div>
+  </div>
+  <button class="btn btn-secondary btn-sm" id="btn-enable-alerts">Enable Deadline Alerts</button>
+</div>
+<div class="privacy-strip">
+  <span>&#128274; All data stays in your browser. Nothing is sent to a server. This tool tracks deadlines — it does not submit reports for you.</span>
+  <span id="version-tag"></span>
+</div>
+<div class="deadline-strip" id="deadline-strip" style="display:none;"></div>
+
+<div class="app-shell">
+
+  <!-- ================= DASHBOARD ================= -->
+  <section id="screen-dashboard" class="screen active">
+    <div class="panel">
+      <div class="panel-header">
+        <div><span class="panel-eyebrow">Incident Log</span><h2>Incidents</h2></div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-secondary" id="btn-import-json">Import (.json)</button>
+          <button class="btn btn-secondary" id="btn-export-all-json">Export All (.json)</button>
+          <button class="btn btn-primary" id="btn-new-incident">+ New Incident</button>
+        </div>
+      </div>
+      <input type="file" id="file-import" accept=".json" style="display:none;">
+      <div class="table-scroll">
+        <table class="data-table" id="dashboard-table">
+          <thead><tr><th>Incident</th><th>Status</th><th>Identified</th><th>Deadline Status</th><th></th></tr></thead>
+          <tbody id="dashboard-table-body"></tbody>
+        </table>
+      </div>
+      <p id="dashboard-empty-note" style="color:var(--text-secondary); display:none;">No incidents recorded yet. Click "+ New Incident" to begin.</p>
+    </div>
+
+    <div id="program-metrics"></div>
+
+    <div class="note-box">
+      This tool is a guided companion for structuring your response — it does not detect, contain, or report incidents automatically. Use alongside your organization's actual incident response process and regulatory reporting channels (E-ISAC/CISA, TSA/CISA).
+    </div>
+  </section>
+
+  <!-- ================= INTAKE ================= -->
+  <section id="screen-intake" class="screen">
+    <div class="panel">
+      <div class="panel-header"><div><span class="panel-eyebrow">New Incident</span><h2>Incident Intake</h2></div></div>
+      <div class="field-grid">
+        <label class="field">Incident Name / Short Title
+          <input type="text" id="input-incident-name" placeholder="e.g., Unauthorized write command — Line 3 PLC">
+        </label>
+      </div>
+      <label class="field" style="margin-top:16px;">Description
+        <textarea id="input-incident-desc" rows="3" placeholder="What was observed, when, and by whom..."></textarea>
+      </label>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div><span class="panel-eyebrow">Roles</span><h2>Who's Running This Incident</h2></div></div>
+      <div class="field-grid">
+        <label class="field">Incident Commander
+          <input type="text" id="input-ic" placeholder="Name">
+        </label>
+        <label class="field">Safety Officer
+          <input type="text" id="input-safety-officer" placeholder="Name (if applicable)">
+        </label>
+        <label class="field">Security Lead
+          <input type="text" id="input-security-lead" placeholder="Name">
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div><span class="panel-eyebrow">Regulatory Applicability</span><h2>Does This Incident Trigger Mandatory Reporting?</h2></div></div>
+      <div class="checkbox-row" style="margin-bottom:12px;">
+        <input type="checkbox" id="check-nerc"> <label for="check-nerc">NERC CIP jurisdictional entity (Bulk Electric System) — E-ISAC/CISA reporting under CIP-008-6</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="check-tsa"> <label for="check-tsa">TSA-regulated pipeline/LNG operator — CISA reporting under the TSA Security Directive series</label>
+      </div>
+      <div class="note-box">
+        If NERC applies, you'll mark the specific determination (Reportable / Attempted Compromise) from the incident workspace — that clock starts at determination, not at intake, per CIP-008-6. If TSA applies, its 24-hour clock starts automatically now, since the directive's clock runs from identification.
+      </div>
+    </div>
+
+    <div class="btn-row split">
+      <button class="btn btn-secondary" id="btn-intake-cancel">&larr; Cancel</button>
+      <button class="btn btn-primary" id="btn-intake-start">Start Incident Workspace &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ================= WORKSPACE ================= -->
+  <section id="screen-workspace" class="screen">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="panel-eyebrow" id="ws-status-badge"></span>
+          <h2 id="ws-title">Incident</h2>
+          <p id="ws-desc" style="color:var(--text-secondary); margin:4px 0 0 0;"></p>
+          <p id="ws-roles" style="color:var(--text-muted); font-size:12px; margin:6px 0 0 0; font-family:var(--font-mono);"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="btn-mark-nerc-reportable" style="display:none;">Mark NERC Reportable</button>
+          <button class="btn btn-secondary btn-sm" id="btn-mark-nerc-attempted" style="display:none;">Mark NERC Attempted Compromise</button>
+          <button class="btn btn-secondary" id="btn-close-incident">Close Incident</button>
+          <button class="btn btn-secondary" id="btn-back-to-dashboard">Dashboard</button>
+        </div>
+      </div>
+      <div class="btn-row split" style="margin-top:0;">
+        <span></span>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-secondary" id="btn-export-json">Export Progress (.json)</button>
+          <button class="btn btn-primary" id="btn-export-report">Export Incident Record (.doc)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="tree">Containment Decision Tree</button>
+        <button class="tab-btn" data-tab="playbook">Playbook</button>
+        <button class="tab-btn" data-tab="postincident">Post-Incident Review</button>
+        <button class="tab-btn" data-tab="log">Timeline / Log</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-tree">
+        <div id="tree-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-playbook">
+        <div id="playbook-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-postincident">
+        <div id="postincident-container"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-log">
+        <div style="display:flex; gap:10px; margin-bottom:16px;">
+          <input type="text" id="input-manual-log" placeholder="Add a manual log entry..." style="flex:1; font-family:var(--font-body); font-size:14px; color:var(--text-primary); background:var(--bg-panel-raised); border:1.5px solid var(--border-subtle); border-radius:6px; padding:10px 12px;">
+          <button class="btn btn-secondary" id="btn-add-log">Add</button>
+        </div>
+        <div id="log-container"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="data/playbooks.js"></script>
+<script src="data/deadlines.js"></script>
+<script src="data/decision-tree.js"></script>
+<script src="js/app.js"></script>
+<script src="js/export-doc.js"></script>
+</body>
+</html>
