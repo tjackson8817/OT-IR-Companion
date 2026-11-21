@@ -1,0 +1,563 @@
+{
+  "incidents": {
+    "inc_sample_1": {
+      "id": "inc_sample_1",
+      "name": "Unauthorized write command — Line 2 blending skid PLC",
+      "description": "OT monitoring alerted on a Modbus Write Multiple Registers command to the Line 2 blending skid PLC from 10.20.50.77, a laptop address not on the engineering workstation list. The ratio setpoint changed from 1.80 to 2.40. Operator noticed off-spec product at the analyzer at 09:12.",
+      "createdAt": "2026-10-14T14:20:00.000Z",
+      "status": "closed",
+      "closedAt": "2026-10-14T21:05:00.000Z",
+      "intakeComplete": true,
+      "roles": {
+        "incidentCommander": "M. Torres (Plant Manager)",
+        "safetyOfficer": "R. Patel (EHS)",
+        "securityLead": "J. Kim (OT Security)"
+      },
+      "applicability": {
+        "nerc": false,
+        "tsa": false
+      },
+      "deadlines": {
+        "NERC_REPORTABLE": {
+          "markedAt": null,
+          "reportedAt": null
+        },
+        "NERC_ATTEMPTED": {
+          "markedAt": null,
+          "reportedAt": null
+        },
+        "TSA_PIPELINE": {
+          "markedAt": null,
+          "reportedAt": null
+        }
+      },
+      "decisionTree": {
+        "path": [
+          {
+            "nodeId": "q1_sis",
+            "question": "Does the affected asset have a direct SIS / safety-function relationship?",
+            "answer": "no",
+            "timestamp": "2026-10-14T14:31:00.000Z"
+          },
+          {
+            "nodeId": "q2_isolatable",
+            "question": "Can the asset be isolated without interrupting an active safety-relevant process?",
+            "answer": "yes",
+            "timestamp": "2026-10-14T14:33:00.000Z"
+          },
+          {
+            "nodeId": "q3_tier",
+            "question": "Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?",
+            "answer": "yes",
+            "timestamp": "2026-10-14T14:36:00.000Z"
+          }
+        ],
+        "outcome": "coordinate_isolation_window",
+        "resolvedAt": "2026-10-14T14:36:00.000Z"
+      },
+      "selectedPlaybookId": "unauthorized-control-command",
+      "playbookSelectedAt": "2026-10-14T14:38:00.000Z",
+      "playbookChecklist": {
+        "convergence-0": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:40:00.000Z"
+        },
+        "convergence-1": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:41:00.000Z"
+        },
+        "convergence-2": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:50:00.000Z"
+        },
+        "convergence-3": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:52:00.000Z"
+        },
+        "unauthorized-control-command-firstActions-0": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:40:00.000Z"
+        },
+        "unauthorized-control-command-firstActions-1": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:42:00.000Z"
+        },
+        "unauthorized-control-command-containment-0": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:36:00.000Z"
+        },
+        "unauthorized-control-command-containment-1": {
+          "checked": true,
+          "timestamp": "2026-10-14T14:45:00.000Z"
+        },
+        "unauthorized-control-command-eradication-0": {
+          "checked": true,
+          "timestamp": "2026-10-14T16:05:00.000Z"
+        },
+        "unauthorized-control-command-eradication-1": {
+          "checked": true,
+          "timestamp": "2026-10-14T18:40:00.000Z"
+        },
+        "unauthorized-control-command-recovery-0": {
+          "checked": true,
+          "timestamp": "2026-10-14T18:45:00.000Z"
+        },
+        "unauthorized-control-command-recovery-1": {
+          "checked": true,
+          "timestamp": "2026-10-14T20:30:00.000Z"
+        }
+      },
+      "postIncident": {
+        "rootCause": "A contractor laptop on the packaging VLAN could reach the blending PLC on Modbus TCP. Nothing restricted which hosts may send write commands, and the contractor's work order did not separate HMI work from PLC changes.",
+        "lessonsLearned": "Write-capable access to controllers must be limited to the engineering workstations. The alert reached the control room 8 minutes after the off-spec product was visible, so analyzer and OT monitoring alerts should go to the same console.",
+        "followUps": [
+          {
+            "action": "Add a firewall rule allowing Modbus writes to Line 1–3 PLCs only from EWS-01 and EWS-02",
+            "owner": "J. Kim",
+            "dueDate": "2026-10-31",
+            "status": "Complete"
+          },
+          {
+            "action": "Require contractor work orders to state whether PLC changes are in scope",
+            "owner": "M. Torres",
+            "dueDate": "2026-11-15",
+            "status": "In Progress"
+          },
+          {
+            "action": "Route OT monitoring write alerts to the control room console",
+            "owner": "J. Kim",
+            "dueDate": "2026-11-30",
+            "status": "Open"
+          }
+        ]
+      },
+      "log": [
+        {
+          "timestamp": "2026-10-14T14:20:00.000Z",
+          "text": "Incident record created."
+        },
+        {
+          "timestamp": "2026-10-14T14:20:00.000Z",
+          "text": "Incident intake completed: \"Unauthorized write command — Line 2 blending skid PLC\""
+        },
+        {
+          "timestamp": "2026-10-14T14:20:00.000Z",
+          "text": "Incident Commander assigned: M. Torres (Plant Manager)"
+        },
+        {
+          "timestamp": "2026-10-14T14:31:00.000Z",
+          "text": "Decision tree: \"Does the affected asset have a direct SIS / safety-function relationship?\" → NO"
+        },
+        {
+          "timestamp": "2026-10-14T14:33:00.000Z",
+          "text": "Decision tree: \"Can the asset be isolated without interrupting an active safety-relevant process?\" → YES"
+        },
+        {
+          "timestamp": "2026-10-14T14:36:00.000Z",
+          "text": "Decision tree: \"Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?\" → YES"
+        },
+        {
+          "timestamp": "2026-10-14T14:36:00.000Z",
+          "text": "Containment decision: COORDINATE — Scheduled/Rapid Isolation Window with Operations (Severity: High)"
+        },
+        {
+          "timestamp": "2026-10-14T14:38:00.000Z",
+          "text": "Playbook selected: \"Unauthorized Control Command\" (trigger: Write / parameter-change command detected from an unexpected source)"
+        },
+        {
+          "timestamp": "2026-10-14T14:45:00.000Z",
+          "text": "Operations placed Line 2 blending in manual and restored the 1.80 ratio setpoint."
+        },
+        {
+          "timestamp": "2026-10-14T15:20:00.000Z",
+          "text": "Source traced to a contractor laptop on the packaging VLAN; contractor confirmed connecting for a scheduled HMI update but had no approval for PLC writes."
+        },
+        {
+          "timestamp": "2026-10-14T16:05:00.000Z",
+          "text": "Contractor laptop removed from the network; switch port disabled."
+        },
+        {
+          "timestamp": "2026-10-14T18:40:00.000Z",
+          "text": "PLC logic compared with the golden image: no logic changes, setpoint change only."
+        },
+        {
+          "timestamp": "2026-10-14T20:30:00.000Z",
+          "text": "Line 2 returned to automatic after QA released the batch hold."
+        },
+        {
+          "timestamp": "2026-10-14T21:05:00.000Z",
+          "text": "Incident closed."
+        }
+      ]
+    },
+    "inc_sample_2": {
+      "id": "inc_sample_2",
+      "name": "Alarm suppression — Compressor Station 4 safety system",
+      "description": "Station 4 operators found the high discharge-pressure alarm on Unit B shelved under an engineering account that was not logged in at the time. The SCADA audit log shows the shelve command at 02:47 from the station engineering workstation. Pipeline continued to flow; no pressure excursion occurred.",
+      "createdAt": "2026-11-03T12:15:00.000Z",
+      "status": "closed",
+      "closedAt": "2026-11-05T23:30:00.000Z",
+      "intakeComplete": true,
+      "roles": {
+        "incidentCommander": "D. Alvarez (Operations Director)",
+        "safetyOfficer": "K. Brooks (Process Safety)",
+        "securityLead": "S. Nguyen (OT Security)"
+      },
+      "applicability": {
+        "nerc": false,
+        "tsa": true
+      },
+      "deadlines": {
+        "NERC_REPORTABLE": {
+          "markedAt": null,
+          "reportedAt": null
+        },
+        "NERC_ATTEMPTED": {
+          "markedAt": null,
+          "reportedAt": null
+        },
+        "TSA_PIPELINE": {
+          "markedAt": "2026-11-03T12:15:00.000Z",
+          "reportedAt": "2026-11-04T08:05:00.000Z"
+        }
+      },
+      "decisionTree": {
+        "path": [
+          {
+            "nodeId": "q1_sis",
+            "question": "Does the affected asset have a direct SIS / safety-function relationship?",
+            "answer": "yes",
+            "timestamp": "2026-11-03T12:24:00.000Z"
+          }
+        ],
+        "outcome": "escalate_safety",
+        "resolvedAt": "2026-11-03T12:24:00.000Z"
+      },
+      "selectedPlaybookId": "sis-adjacent-event",
+      "playbookSelectedAt": "2026-11-03T12:26:00.000Z",
+      "playbookChecklist": {
+        "convergence-0": {
+          "checked": true,
+          "timestamp": "2026-11-03T12:30:00.000Z"
+        },
+        "convergence-1": {
+          "checked": true,
+          "timestamp": "2026-11-03T12:31:00.000Z"
+        },
+        "convergence-2": {
+          "checked": true,
+          "timestamp": "2026-11-03T12:45:00.000Z"
+        },
+        "convergence-3": {
+          "checked": true,
+          "timestamp": "2026-11-03T12:50:00.000Z"
+        },
+        "sis-adjacent-event-firstActions-0": {
+          "checked": true,
+          "timestamp": "2026-11-03T12:30:00.000Z"
+        },
+        "sis-adjacent-event-firstActions-1": {
+          "checked": true,
+          "timestamp": "2026-11-03T12:30:00.000Z"
+        },
+        "sis-adjacent-event-containment-0": {
+          "checked": true,
+          "timestamp": "2026-11-03T13:10:00.000Z"
+        },
+        "sis-adjacent-event-containment-1": {
+          "checked": true,
+          "timestamp": "2026-11-03T13:10:00.000Z"
+        },
+        "sis-adjacent-event-eradication-0": {
+          "checked": true,
+          "timestamp": "2026-11-05T21:00:00.000Z"
+        },
+        "sis-adjacent-event-recovery-0": {
+          "checked": true,
+          "timestamp": "2026-11-05T21:00:00.000Z"
+        },
+        "sis-adjacent-event-recovery-1": {
+          "checked": true,
+          "timestamp": "2026-11-05T23:00:00.000Z"
+        }
+      },
+      "postIncident": {
+        "rootCause": "An engineering account used a password that had been exposed in a vendor portal breach, and the station VPN accepted it without MFA. The engineering workstation could shelve safety-related alarms without a second approval.",
+        "lessonsLearned": "MFA on the station VPN would have stopped this. Alarm shelving on safety-related points should need operator confirmation in the control room. The joint safety/IR decision kept the station running safely while the investigation went on.",
+        "followUps": [
+          {
+            "action": "Enforce MFA on all compressor station VPN accounts",
+            "owner": "S. Nguyen",
+            "dueDate": "2026-11-20",
+            "status": "Complete"
+          },
+          {
+            "action": "Require control-room confirmation to shelve safety-related alarms",
+            "owner": "K. Brooks",
+            "dueDate": "2026-12-15",
+            "status": "In Progress"
+          },
+          {
+            "action": "Check all OT accounts against known breached-password lists",
+            "owner": "S. Nguyen",
+            "dueDate": "2026-11-30",
+            "status": "Open"
+          }
+        ]
+      },
+      "log": [
+        {
+          "timestamp": "2026-11-03T12:15:00.000Z",
+          "text": "Incident record created."
+        },
+        {
+          "timestamp": "2026-11-03T12:15:00.000Z",
+          "text": "TSA Pipeline reporting clock started automatically at incident identification (72-hour deadline)."
+        },
+        {
+          "timestamp": "2026-11-03T12:15:00.000Z",
+          "text": "Incident intake completed: \"Alarm suppression — Compressor Station 4 safety system\""
+        },
+        {
+          "timestamp": "2026-11-03T12:15:00.000Z",
+          "text": "Incident Commander assigned: D. Alvarez (Operations Director)"
+        },
+        {
+          "timestamp": "2026-11-03T12:24:00.000Z",
+          "text": "Decision tree: \"Does the affected asset have a direct SIS / safety-function relationship?\" → YES"
+        },
+        {
+          "timestamp": "2026-11-03T12:24:00.000Z",
+          "text": "Containment decision: ESCALATE — Joint Safety/IR Decision Required (Severity: Critical)"
+        },
+        {
+          "timestamp": "2026-11-03T12:26:00.000Z",
+          "text": "Playbook selected: \"SIS-Adjacent Event\" (trigger: Any trigger where the affected or adjacent asset is confirmed Tier 1 / SIS-relevant)"
+        },
+        {
+          "timestamp": "2026-11-03T12:30:00.000Z",
+          "text": "Safety officer notified; Unit B alarm un-shelved and verified against a field pressure gauge."
+        },
+        {
+          "timestamp": "2026-11-03T13:10:00.000Z",
+          "text": "Joint safety/IR decision: keep Unit B running under continuous field watch; no network isolation while the safety system is in service."
+        },
+        {
+          "timestamp": "2026-11-03T15:00:00.000Z",
+          "text": "Engineering account disabled; station engineering workstation removed from the network and imaged."
+        },
+        {
+          "timestamp": "2026-11-03T20:20:00.000Z",
+          "text": "Forensic review: account password was reused from a compromised vendor portal; login came through the station's remote-access VPN at 02:41."
+        },
+        {
+          "timestamp": "2026-11-04T08:05:00.000Z",
+          "text": "Report submitted to CISA under TSA Security Directive Pipeline-2021-01G (CISA incident number recorded in case file)."
+        },
+        {
+          "timestamp": "2026-11-05T21:00:00.000Z",
+          "text": "Independent proof test of Unit B safety functions completed and signed off by Process Safety and OT Engineering."
+        },
+        {
+          "timestamp": "2026-11-05T23:30:00.000Z",
+          "text": "Incident closed."
+        }
+      ]
+    },
+    "inc_sample_3": {
+      "id": "inc_sample_3",
+      "name": "Failed logins to substation jump host from unknown address",
+      "description": "The PAM system flagged 46 failed logins over 20 minutes to the transmission substation jump host from an external address, followed by one successful login with a vendor account outside its approved window. The session lasted 4 minutes and no relay or RTU commands were seen.",
+      "createdAt": "2026-11-11T03:40:00.000Z",
+      "status": "closed",
+      "closedAt": "2026-11-12T22:00:00.000Z",
+      "intakeComplete": true,
+      "roles": {
+        "incidentCommander": "L. Chen (Grid Operations Manager)",
+        "safetyOfficer": "",
+        "securityLead": "A. Ortiz (CIP Senior Manager delegate)"
+      },
+      "applicability": {
+        "nerc": true,
+        "tsa": false
+      },
+      "deadlines": {
+        "NERC_REPORTABLE": {
+          "markedAt": null,
+          "reportedAt": null
+        },
+        "NERC_ATTEMPTED": {
+          "markedAt": "2026-11-11T06:15:00.000Z",
+          "reportedAt": "2026-11-11T19:40:00.000Z"
+        },
+        "TSA_PIPELINE": {
+          "markedAt": null,
+          "reportedAt": null
+        }
+      },
+      "decisionTree": {
+        "path": [
+          {
+            "nodeId": "q1_sis",
+            "question": "Does the affected asset have a direct SIS / safety-function relationship?",
+            "answer": "no",
+            "timestamp": "2026-11-11T03:52:00.000Z"
+          },
+          {
+            "nodeId": "q2_isolatable",
+            "question": "Can the asset be isolated without interrupting an active safety-relevant process?",
+            "answer": "yes",
+            "timestamp": "2026-11-11T03:54:00.000Z"
+          },
+          {
+            "nodeId": "q3_tier",
+            "question": "Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?",
+            "answer": "no",
+            "timestamp": "2026-11-11T03:55:00.000Z"
+          }
+        ],
+        "outcome": "isolate_now",
+        "resolvedAt": "2026-11-11T03:55:00.000Z"
+      },
+      "selectedPlaybookId": "unauthorized-remote-access",
+      "playbookSelectedAt": "2026-11-11T03:56:00.000Z",
+      "playbookChecklist": {
+        "convergence-0": {
+          "checked": true,
+          "timestamp": "2026-11-11T04:00:00.000Z"
+        },
+        "convergence-1": {
+          "checked": true,
+          "timestamp": "2026-11-11T04:01:00.000Z"
+        },
+        "convergence-2": {
+          "checked": true,
+          "timestamp": "2026-11-11T04:10:00.000Z"
+        },
+        "convergence-3": {
+          "checked": true,
+          "timestamp": "2026-11-11T04:15:00.000Z"
+        },
+        "unauthorized-remote-access-firstActions-0": {
+          "checked": true,
+          "timestamp": "2026-11-11T03:58:00.000Z"
+        },
+        "unauthorized-remote-access-firstActions-1": {
+          "checked": true,
+          "timestamp": "2026-11-11T05:30:00.000Z"
+        },
+        "unauthorized-remote-access-containment-0": {
+          "checked": true,
+          "timestamp": "2026-11-11T04:00:00.000Z"
+        },
+        "unauthorized-remote-access-containment-1": {
+          "checked": true,
+          "timestamp": "2026-11-11T04:00:00.000Z"
+        },
+        "unauthorized-remote-access-eradication-0": {
+          "checked": true,
+          "timestamp": "2026-11-11T15:00:00.000Z"
+        },
+        "unauthorized-remote-access-eradication-1": {
+          "checked": true,
+          "timestamp": "2026-11-11T21:00:00.000Z"
+        },
+        "unauthorized-remote-access-recovery-0": {
+          "checked": true,
+          "timestamp": "2026-11-12T17:00:00.000Z"
+        },
+        "unauthorized-remote-access-recovery-1": {
+          "checked": true,
+          "timestamp": "2026-11-12T17:00:00.000Z"
+        }
+      },
+      "postIncident": {
+        "rootCause": "A vendor account allowed logins outside its approved maintenance window, and the PAM did not lock the source address after repeated failures.",
+        "lessonsLearned": "The determination step took 2.5 hours because the on-call team wasn't sure who could make it; the CIP-008 plan should name a backup. Vendor accounts should be disabled except during approved windows.",
+        "followUps": [
+          {
+            "action": "Disable vendor accounts outside approved maintenance windows (just-in-time access)",
+            "owner": "A. Ortiz",
+            "dueDate": "2026-12-01",
+            "status": "In Progress"
+          },
+          {
+            "action": "Lock the source address after 10 failed logins at the PAM",
+            "owner": "A. Ortiz",
+            "dueDate": "2026-11-20",
+            "status": "Complete"
+          },
+          {
+            "action": "Name a backup for CIP-008 reportability determinations in the response plan",
+            "owner": "L. Chen",
+            "dueDate": "2026-12-15",
+            "status": "Open"
+          }
+        ]
+      },
+      "log": [
+        {
+          "timestamp": "2026-11-11T03:40:00.000Z",
+          "text": "Incident record created."
+        },
+        {
+          "timestamp": "2026-11-11T03:40:00.000Z",
+          "text": "Incident intake completed: \"Failed logins to substation jump host from unknown address\""
+        },
+        {
+          "timestamp": "2026-11-11T03:40:00.000Z",
+          "text": "Incident Commander assigned: L. Chen (Grid Operations Manager)"
+        },
+        {
+          "timestamp": "2026-11-11T03:52:00.000Z",
+          "text": "Decision tree: \"Does the affected asset have a direct SIS / safety-function relationship?\" → NO"
+        },
+        {
+          "timestamp": "2026-11-11T03:54:00.000Z",
+          "text": "Decision tree: \"Can the asset be isolated without interrupting an active safety-relevant process?\" → YES"
+        },
+        {
+          "timestamp": "2026-11-11T03:55:00.000Z",
+          "text": "Decision tree: \"Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?\" → NO"
+        },
+        {
+          "timestamp": "2026-11-11T03:55:00.000Z",
+          "text": "Containment decision: ISOLATE — Execute Pre-Approved Emergency Isolation Procedure (Severity: Medium)"
+        },
+        {
+          "timestamp": "2026-11-11T03:56:00.000Z",
+          "text": "Playbook selected: \"Unauthorized Remote Access\" (trigger: Unrecognized external connection to a jump host / remote access point outside an approved window)"
+        },
+        {
+          "timestamp": "2026-11-11T04:00:00.000Z",
+          "text": "Vendor session revoked at the PAM; vendor account disabled. Jump host left running as the control point."
+        },
+        {
+          "timestamp": "2026-11-11T05:30:00.000Z",
+          "text": "Vendor confirmed no technician was working; credentials presumed stolen."
+        },
+        {
+          "timestamp": "2026-11-11T06:15:00.000Z",
+          "text": "CIP Senior Manager delegate determined this was an attempt to compromise an applicable system, not a Reportable Cyber Security Incident: no access beyond the jump host."
+        },
+        {
+          "timestamp": "2026-11-11T06:15:00.000Z",
+          "text": "Marked as NERC CIP-008 Attempted Compromise — end-of-next-calendar-day notification clock started."
+        },
+        {
+          "timestamp": "2026-11-11T19:40:00.000Z",
+          "text": "Initial notification sent to E-ISAC and CISA."
+        },
+        {
+          "timestamp": "2026-11-12T17:00:00.000Z",
+          "text": "Relay and RTU configurations at the three reachable substations compared with baselines: no changes."
+        },
+        {
+          "timestamp": "2026-11-12T22:00:00.000Z",
+          "text": "Incident closed."
+        }
+      ]
+    }
+  },
+  "activeId": null
+}

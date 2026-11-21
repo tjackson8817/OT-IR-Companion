@@ -1,0 +1,109 @@
+﻿
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>OT Incident Record</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  <style>
+  body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { color: #1F3864; font-size: 22pt; margin-bottom: 4pt; }
+  h2 { color: #1F3864; font-size: 15pt; margin-top: 22pt; border-bottom: 2pt solid #1F3864; padding-bottom: 4pt; }
+  h3 { color: #2C5F8A; font-size: 11pt; margin-top: 14pt; }
+  .cover { text-align: center; margin-top: 90pt; }
+  .cover .company { font-size: 16pt; font-weight: bold; color: #1F3864; letter-spacing: 1pt; }
+  .cover .tagline { font-size: 11pt; color: #595959; font-style: italic; margin-bottom: 40pt; }
+  .cover .title { font-size: 24pt; font-weight: bold; color: #7B241C; }
+  .meta-table td { padding: 3pt 10pt 3pt 0; font-size: 10.5pt; }
+  .meta-label { color: #595959; }
+  table.report-table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt 0; }
+  table.report-table th { background: #1F3864; color: white; padding: 6pt 8pt; font-size: 9.5pt; text-align: left; }
+  table.report-table td { border: 1pt solid #cccccc; padding: 6pt 8pt; font-size: 9.5pt; }
+  .kpi-box { display: inline-block; border: 1pt solid #cccccc; padding: 8pt 14pt; margin: 4pt 8pt 4pt 0; text-align: center; }
+  .kpi-box .val { font-size: 16pt; font-weight: bold; color: #1F3864; }
+  .kpi-box .lbl { font-size: 8.5pt; color: #595959; text-transform: uppercase; }
+  .page-break { page-break-before: always; }
+  .note { font-size: 9.5pt; color: #595959; font-style: italic; }
+  .status-met { color: #2E7D32; font-weight: bold; }
+  .status-missed { color: #C0392B; font-weight: bold; }
+  .status-pending { color: #7F8C8D; }
+  .approval-table { border-collapse: collapse; margin-top: 20pt; width: 100%; }
+  .approval-table td { border-bottom: 1pt solid #999999; padding: 18pt 8pt 4pt 0; font-size: 10pt; }
+  .approval-table .al { color: #595959; font-size: 8.5pt; }
+</style></head>
+  <body>
+    <div class="cover">
+      <div class="company">SALE FISH MARKETING AND CONSULTING</div>
+      <div class="tagline">OT Cybersecurity Practice</div>
+      <div class="title">OT Incident Record</div>
+      <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">Failed logins to substation jump host from unknown address</p>
+      <p style="font-size:11pt; color:#595959;">Report generated: 11/21/2026, 7:40:47 AM</p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Executive Summary</h1>
+    <div style="margin:10pt 0 14pt 0;">
+      <div class="kpi-box"><div class="val">CLOSED</div><div class="lbl">Status</div></div>
+      <div class="kpi-box"><div class="val">00:15:00</div><div class="lbl">Time to Containment Decision</div></div>
+      <div class="kpi-box"><div class="val">42:20:00</div><div class="lbl">Total Duration</div></div>
+    </div>
+    
+    <p>This incident, <strong>Failed logins to substation jump host from unknown address</strong>, was identified on 11/10/2026, 9:40:00 PM
+     with L. Chen (Grid Operations Manager) serving as Incident Commander.
+    The containment decision tree resolved to <strong>ISOLATE — Execute Pre-Approved Emergency Isolation Procedure</strong> (Severity: Medium) in 00:15:00.</p>
+    <p>The <strong>Unauthorized Remote Access</strong> playbook was used to guide the response. Regulatory reporting status at report generation — reported on time: NERC CIP-008 — Attempted Compromise.</p>
+    <p>Incident status at report generation: <strong>CLOSED</strong> (closed 11/12/2026, 4:00:00 PM, total duration 42:20:00).</p>
+  
+
+    <table class="meta-table" style="margin-top:10pt;">
+      <tr><td class="meta-label">Incident Commander:</td><td>L. Chen (Grid Operations Manager)</td><td class="meta-label">Safety Officer:</td><td>—</td></tr>
+      <tr><td class="meta-label">Security Lead:</td><td>A. Ortiz (CIP Senior Manager delegate)</td><td class="meta-label">Identified:</td><td>11/10/2026, 9:40:00 PM</td></tr>
+    </table>
+    <p>The PAM system flagged 46 failed logins over 20 minutes to the transmission substation jump host from an external address, followed by one successful login with a vendor account outside its approved window. The session lasted 4 minutes and no relay or RTU commands were seen.</p>
+
+    <h2>Regulatory Reporting Deadline Status</h2>
+    <table class="report-table"><tr><th>Requirement</th><th>Clock Started</th><th>Status</th><th>Source</th></tr><tr><td>NERC CIP-008 — Reportable Cyber Security Incident</td><td>—</td><td><span class="status-pending">Not triggered</span></td><td>Per NERC CIP-008-6, Requirement R4, Part 4.2 (as approved by FERC). CIP-008-7.1, approved by FERC in March 2026, keeps the same timelines. Confirm current requirement at nerc.com before relying on this for a real determination.</td></tr><tr><td>NERC CIP-008 — Attempted Compromise</td><td>11/11/2026, 12:15:00 AM</td><td><span class="status-met">Reported on time — submitted 11/11/2026, 1:40:00 PM (due 11/12/2026, 11:59:59 PM)</span></td><td>Per NERC CIP-008-6, Requirement R4, Part 4.2. CIP-008-7.1, approved by FERC in March 2026, keeps the same timelines. Confirm current requirement at nerc.com before relying on this for a real determination.</td></tr></table>
+    <p class="note">This tool tracks your internal clock against the deadline you are responsible for meeting — it does not submit reports on your behalf. Confirm current requirements against the source before a real regulatory determination.</p>
+
+    <div class="page-break"></div>
+    <h1>Containment Decision</h1>
+    <table class="report-table"><tr><th>Time</th><th>Question</th><th>Answer</th></tr>
+    <tr><td>11/10/2026, 9:52:00 PM</td><td>Does the affected asset have a direct SIS / safety-function relationship?</td><td>NO</td></tr>
+  
+    <tr><td>11/10/2026, 9:54:00 PM</td><td>Can the asset be isolated without interrupting an active safety-relevant process?</td><td>YES</td></tr>
+  
+    <tr><td>11/10/2026, 9:55:00 PM</td><td>Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?</td><td>NO</td></tr>
+  </table>
+    <p><strong>Containment Decision:</strong> ISOLATE — Execute Pre-Approved Emergency Isolation Procedure (Severity: Medium)</p><p>This asset can be isolated at the conduit level without safety or high-tier production impact. Proceed with the pre-approved emergency isolation procedure for this zone.</p>
+
+    <div class="page-break"></div>
+    <h1>Playbook &amp; Response Actions</h1>
+    <p><strong>Playbook:</strong> Unauthorized Remote Access (Trigger: Unrecognized external connection to a jump host / remote access point outside an approved window)</p><p><strong>Owner:</strong> Security/SOC (Responsible), OT Engineering (Accountable)</p><h3>First Actions</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Confirm the session against the approved access log (Section 3.3.2 jump host / PAM records).</td><td><span class="status-met">✓ 11/10/2026, 9:58:00 PM</span></td></tr><tr><td>If unconfirmed, do not assume malicious intent yet — check for a missed approval or scheduling error first.</td><td><span class="status-met">✓ 11/10/2026, 11:30:00 PM</span></td></tr></table><h3>Containment</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Revoke the session at the jump host / PAM level — do not touch the downstream OT asset directly unless the containment decision tree indicates isolation is warranted.</td><td><span class="status-met">✓ 11/10/2026, 10:00:00 PM</span></td></tr><tr><td>Do not disable the jump host itself; it is your control point, not the threat.</td><td><span class="status-met">✓ 11/10/2026, 10:00:00 PM</span></td></tr></table><h3>Eradication</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Rotate credentials used for the session.</td><td><span class="status-met">✓ 11/11/2026, 9:00:00 AM</span></td></tr><tr><td>Review PAM configuration for the gap that allowed the unapproved session.</td><td><span class="status-met">✓ 11/11/2026, 3:00:00 PM</span></td></tr></table><h3>Recovery</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Restore normal access workflow.</td><td><span class="status-met">✓ 11/12/2026, 11:00:00 AM</span></td></tr><tr><td>Verify no control-logic changes occurred during the session window by comparing against the golden image.</td><td><span class="status-met">✓ 11/12/2026, 11:00:00 AM</span></td></tr></table>
+
+    <div class="page-break"></div>
+    <h1>Post-Incident Review</h1>
+    <h3>Root Cause</h3>
+    <p>A vendor account allowed logins outside its approved maintenance window, and the PAM did not lock the source address after repeated failures.</p>
+    <h3>Lessons Learned</h3>
+    <p>The determination step took 2.5 hours because the on-call team wasn't sure who could make it; the CIP-008 plan should name a backup. Vendor accounts should be disabled except during approved windows.</p>
+    <h3>Follow-Up Actions</h3>
+    <table class="report-table"><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th></tr>
+    <tr><td>Disable vendor accounts outside approved maintenance windows (just-in-time access)</td><td>A. Ortiz</td><td>2026-12-01</td><td>In Progress</td></tr>
+  
+    <tr><td>Lock the source address after 10 failed logins at the PAM</td><td>A. Ortiz</td><td>2026-11-20</td><td>Complete</td></tr>
+  
+    <tr><td>Name a backup for CIP-008 reportability determinations in the response plan</td><td>L. Chen</td><td>2026-12-15</td><td>Open</td></tr>
+  </table>
+
+    <div class="page-break"></div>
+    <h1>Full Timestamped Log</h1>
+    <table class="report-table"><tr><th>Time</th><th>Event</th></tr><tr><td>11/10/2026, 9:40:00 PM</td><td>Incident record created.</td></tr><tr><td>11/10/2026, 9:40:00 PM</td><td>Incident intake completed: "Failed logins to substation jump host from unknown address"</td></tr><tr><td>11/10/2026, 9:40:00 PM</td><td>Incident Commander assigned: L. Chen (Grid Operations Manager)</td></tr><tr><td>11/10/2026, 9:52:00 PM</td><td>Decision tree: "Does the affected asset have a direct SIS / safety-function relationship?" → NO</td></tr><tr><td>11/10/2026, 9:54:00 PM</td><td>Decision tree: "Can the asset be isolated without interrupting an active safety-relevant process?" → YES</td></tr><tr><td>11/10/2026, 9:55:00 PM</td><td>Decision tree: "Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?" → NO</td></tr><tr><td>11/10/2026, 9:55:00 PM</td><td>Containment decision: ISOLATE — Execute Pre-Approved Emergency Isolation Procedure (Severity: Medium)</td></tr><tr><td>11/10/2026, 9:56:00 PM</td><td>Playbook selected: "Unauthorized Remote Access" (trigger: Unrecognized external connection to a jump host / remote access point outside an approved window)</td></tr><tr><td>11/10/2026, 10:00:00 PM</td><td>Vendor session revoked at the PAM; vendor account disabled. Jump host left running as the control point.</td></tr><tr><td>11/10/2026, 11:30:00 PM</td><td>Vendor confirmed no technician was working; credentials presumed stolen.</td></tr><tr><td>11/11/2026, 12:15:00 AM</td><td>CIP Senior Manager delegate determined this was an attempt to compromise an applicable system, not a Reportable Cyber Security Incident: no access beyond the jump host.</td></tr><tr><td>11/11/2026, 12:15:00 AM</td><td>Marked as NERC CIP-008 Attempted Compromise — end-of-next-calendar-day notification clock started.</td></tr><tr><td>11/11/2026, 1:40:00 PM</td><td>Initial notification sent to E-ISAC and CISA.</td></tr><tr><td>11/12/2026, 11:00:00 AM</td><td>Relay and RTU configurations at the three reachable substations compared with baselines: no changes.</td></tr><tr><td>11/12/2026, 4:00:00 PM</td><td>Incident closed.</td></tr></table>
+
+    <h2>Approval</h2>
+    <table class="approval-table">
+      <tr><td style="width:33%;">L. Chen (Grid Operations Manager)</td><td style="width:33%;"></td><td style="width:33%;">November 21, 2026</td></tr>
+      <tr><td class="al">Incident Commander</td><td class="al">Reviewed By</td><td class="al">Date</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+    <h1>Methodology Note</h1>
+    <p>This record was generated by the Sale Fish Marketing and Consulting OT Incident Response Companion tool, using the containment decision logic and playbook library derived from the companion OT Cybersecurity Technical Reference document (Section 7). Regulatory deadline tracking reflects the tool's own understanding of current NERC CIP-008-6 and TSA Security Directive requirements as of the version date below and does not constitute legal or regulatory advice — confirm applicable requirements with your compliance function.</p>
+    <p class="note">Playbook library v1.1.0 (2026-11-21) · Deadline data v1.1.0 (2026-11-21)</p>
+  </body></html>

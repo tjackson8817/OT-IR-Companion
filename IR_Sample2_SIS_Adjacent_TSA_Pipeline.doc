@@ -1,0 +1,105 @@
+﻿
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>OT Incident Record</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  <style>
+  body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { color: #1F3864; font-size: 22pt; margin-bottom: 4pt; }
+  h2 { color: #1F3864; font-size: 15pt; margin-top: 22pt; border-bottom: 2pt solid #1F3864; padding-bottom: 4pt; }
+  h3 { color: #2C5F8A; font-size: 11pt; margin-top: 14pt; }
+  .cover { text-align: center; margin-top: 90pt; }
+  .cover .company { font-size: 16pt; font-weight: bold; color: #1F3864; letter-spacing: 1pt; }
+  .cover .tagline { font-size: 11pt; color: #595959; font-style: italic; margin-bottom: 40pt; }
+  .cover .title { font-size: 24pt; font-weight: bold; color: #7B241C; }
+  .meta-table td { padding: 3pt 10pt 3pt 0; font-size: 10.5pt; }
+  .meta-label { color: #595959; }
+  table.report-table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt 0; }
+  table.report-table th { background: #1F3864; color: white; padding: 6pt 8pt; font-size: 9.5pt; text-align: left; }
+  table.report-table td { border: 1pt solid #cccccc; padding: 6pt 8pt; font-size: 9.5pt; }
+  .kpi-box { display: inline-block; border: 1pt solid #cccccc; padding: 8pt 14pt; margin: 4pt 8pt 4pt 0; text-align: center; }
+  .kpi-box .val { font-size: 16pt; font-weight: bold; color: #1F3864; }
+  .kpi-box .lbl { font-size: 8.5pt; color: #595959; text-transform: uppercase; }
+  .page-break { page-break-before: always; }
+  .note { font-size: 9.5pt; color: #595959; font-style: italic; }
+  .status-met { color: #2E7D32; font-weight: bold; }
+  .status-missed { color: #C0392B; font-weight: bold; }
+  .status-pending { color: #7F8C8D; }
+  .approval-table { border-collapse: collapse; margin-top: 20pt; width: 100%; }
+  .approval-table td { border-bottom: 1pt solid #999999; padding: 18pt 8pt 4pt 0; font-size: 10pt; }
+  .approval-table .al { color: #595959; font-size: 8.5pt; }
+</style></head>
+  <body>
+    <div class="cover">
+      <div class="company">SALE FISH MARKETING AND CONSULTING</div>
+      <div class="tagline">OT Cybersecurity Practice</div>
+      <div class="title">OT Incident Record</div>
+      <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">Alarm suppression — Compressor Station 4 safety system</p>
+      <p style="font-size:11pt; color:#595959;">Report generated: 11/21/2026, 7:40:46 AM</p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Executive Summary</h1>
+    <div style="margin:10pt 0 14pt 0;">
+      <div class="kpi-box"><div class="val">CLOSED</div><div class="lbl">Status</div></div>
+      <div class="kpi-box"><div class="val">00:09:00</div><div class="lbl">Time to Containment Decision</div></div>
+      <div class="kpi-box"><div class="val">59:15:00</div><div class="lbl">Total Duration</div></div>
+    </div>
+    
+    <p>This incident, <strong>Alarm suppression — Compressor Station 4 safety system</strong>, was identified on 11/3/2026, 6:15:00 AM
+     with D. Alvarez (Operations Director) serving as Incident Commander.
+    The containment decision tree resolved to <strong>ESCALATE — Joint Safety/IR Decision Required</strong> (Severity: Critical) in 00:09:00.</p>
+    <p>The <strong>SIS-Adjacent Event</strong> playbook was used to guide the response. Regulatory reporting status at report generation — reported on time: TSA Security Directive Pipeline-2021-01G — Cybersecurity Incident Reporting.</p>
+    <p>Incident status at report generation: <strong>CLOSED</strong> (closed 11/5/2026, 5:30:00 PM, total duration 59:15:00).</p>
+  
+
+    <table class="meta-table" style="margin-top:10pt;">
+      <tr><td class="meta-label">Incident Commander:</td><td>D. Alvarez (Operations Director)</td><td class="meta-label">Safety Officer:</td><td>K. Brooks (Process Safety)</td></tr>
+      <tr><td class="meta-label">Security Lead:</td><td>S. Nguyen (OT Security)</td><td class="meta-label">Identified:</td><td>11/3/2026, 6:15:00 AM</td></tr>
+    </table>
+    <p>Station 4 operators found the high discharge-pressure alarm on Unit B shelved under an engineering account that was not logged in at the time. The SCADA audit log shows the shelve command at 02:47 from the station engineering workstation. Pipeline continued to flow; no pressure excursion occurred.</p>
+
+    <h2>Regulatory Reporting Deadline Status</h2>
+    <table class="report-table"><tr><th>Requirement</th><th>Clock Started</th><th>Status</th><th>Source</th></tr><tr><td>TSA Security Directive Pipeline-2021-01G — Cybersecurity Incident Reporting</td><td>11/3/2026, 6:15:00 AM</td><td><span class="status-met">Reported on time — submitted 11/4/2026, 2:05:00 AM (due 11/6/2026, 6:15:00 AM)</span></td><td>Per TSA Security Directive Pipeline-2021-01G, in force January 16, 2026 to January 15, 2027. The window was 12 hours in the original 2021 directive and 24 hours from Pipeline-2021-01B (2022); 01G extended it to 72 hours. TSA reissues these directives every year — confirm the current directive letter and deadline at tsa.gov/sd-and-ea before relying on this for a real determination.</td></tr></table>
+    <p class="note">This tool tracks your internal clock against the deadline you are responsible for meeting — it does not submit reports on your behalf. Confirm current requirements against the source before a real regulatory determination.</p>
+
+    <div class="page-break"></div>
+    <h1>Containment Decision</h1>
+    <table class="report-table"><tr><th>Time</th><th>Question</th><th>Answer</th></tr>
+    <tr><td>11/3/2026, 6:24:00 AM</td><td>Does the affected asset have a direct SIS / safety-function relationship?</td><td>YES</td></tr>
+  </table>
+    <p><strong>Containment Decision:</strong> ESCALATE — Joint Safety/IR Decision Required (Severity: Critical)</p><p>No automated or unilateral isolation action. The safety officer and IR lead must jointly decide the containment approach before any action is taken.</p>
+
+    <div class="page-break"></div>
+    <h1>Playbook &amp; Response Actions</h1>
+    <p><strong>Playbook:</strong> SIS-Adjacent Event (Trigger: Any trigger where the affected or adjacent asset is confirmed Tier 1 / SIS-relevant)</p><p><strong>Owner:</strong> Safety Officer (Accountable), OT Engineering (Responsible), Security/SOC (Consulted)</p><h3>First Actions</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Immediate safety officer notification.</td><td><span class="status-met">✓ 11/3/2026, 6:30:00 AM</span></td></tr><tr><td>Do not await further confirmation before escalating.</td><td><span class="status-met">✓ 11/3/2026, 6:30:00 AM</span></td></tr></table><h3>Containment</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Mandatory joint decision via the containment decision tree.</td><td><span class="status-met">✓ 11/3/2026, 7:10:00 AM</span></td></tr><tr><td>No automated or unilateral isolation action, regardless of alert severity.</td><td><span class="status-met">✓ 11/3/2026, 7:10:00 AM</span></td></tr></table><h3>Eradication</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Full independent safety function verification before any further IR action proceeds.</td><td><span class="status-met">✓ 11/5/2026, 3:00:00 PM</span></td></tr></table><h3>Recovery</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Recovery requires explicit safety officer and OT Engineering sign-off.</td><td><span class="status-met">✓ 11/5/2026, 3:00:00 PM</span></td></tr><tr><td>Independent of standard IT-driven recovery timelines — do not let IT recovery pressure shortcut safety sign-off.</td><td><span class="status-met">✓ 11/5/2026, 5:00:00 PM</span></td></tr></table>
+
+    <div class="page-break"></div>
+    <h1>Post-Incident Review</h1>
+    <h3>Root Cause</h3>
+    <p>An engineering account used a password that had been exposed in a vendor portal breach, and the station VPN accepted it without MFA. The engineering workstation could shelve safety-related alarms without a second approval.</p>
+    <h3>Lessons Learned</h3>
+    <p>MFA on the station VPN would have stopped this. Alarm shelving on safety-related points should need operator confirmation in the control room. The joint safety/IR decision kept the station running safely while the investigation went on.</p>
+    <h3>Follow-Up Actions</h3>
+    <table class="report-table"><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th></tr>
+    <tr><td>Enforce MFA on all compressor station VPN accounts</td><td>S. Nguyen</td><td>2026-11-20</td><td>Complete</td></tr>
+  
+    <tr><td>Require control-room confirmation to shelve safety-related alarms</td><td>K. Brooks</td><td>2026-12-15</td><td>In Progress</td></tr>
+  
+    <tr><td>Check all OT accounts against known breached-password lists</td><td>S. Nguyen</td><td>2026-11-30</td><td>Open</td></tr>
+  </table>
+
+    <div class="page-break"></div>
+    <h1>Full Timestamped Log</h1>
+    <table class="report-table"><tr><th>Time</th><th>Event</th></tr><tr><td>11/3/2026, 6:15:00 AM</td><td>Incident record created.</td></tr><tr><td>11/3/2026, 6:15:00 AM</td><td>TSA Pipeline reporting clock started automatically at incident identification (72-hour deadline).</td></tr><tr><td>11/3/2026, 6:15:00 AM</td><td>Incident intake completed: "Alarm suppression — Compressor Station 4 safety system"</td></tr><tr><td>11/3/2026, 6:15:00 AM</td><td>Incident Commander assigned: D. Alvarez (Operations Director)</td></tr><tr><td>11/3/2026, 6:24:00 AM</td><td>Decision tree: "Does the affected asset have a direct SIS / safety-function relationship?" → YES</td></tr><tr><td>11/3/2026, 6:24:00 AM</td><td>Containment decision: ESCALATE — Joint Safety/IR Decision Required (Severity: Critical)</td></tr><tr><td>11/3/2026, 6:26:00 AM</td><td>Playbook selected: "SIS-Adjacent Event" (trigger: Any trigger where the affected or adjacent asset is confirmed Tier 1 / SIS-relevant)</td></tr><tr><td>11/3/2026, 6:30:00 AM</td><td>Safety officer notified; Unit B alarm un-shelved and verified against a field pressure gauge.</td></tr><tr><td>11/3/2026, 7:10:00 AM</td><td>Joint safety/IR decision: keep Unit B running under continuous field watch; no network isolation while the safety system is in service.</td></tr><tr><td>11/3/2026, 9:00:00 AM</td><td>Engineering account disabled; station engineering workstation removed from the network and imaged.</td></tr><tr><td>11/3/2026, 2:20:00 PM</td><td>Forensic review: account password was reused from a compromised vendor portal; login came through the station's remote-access VPN at 02:41.</td></tr><tr><td>11/4/2026, 2:05:00 AM</td><td>Report submitted to CISA under TSA Security Directive Pipeline-2021-01G (CISA incident number recorded in case file).</td></tr><tr><td>11/5/2026, 3:00:00 PM</td><td>Independent proof test of Unit B safety functions completed and signed off by Process Safety and OT Engineering.</td></tr><tr><td>11/5/2026, 5:30:00 PM</td><td>Incident closed.</td></tr></table>
+
+    <h2>Approval</h2>
+    <table class="approval-table">
+      <tr><td style="width:33%;">D. Alvarez (Operations Director)</td><td style="width:33%;"></td><td style="width:33%;">November 21, 2026</td></tr>
+      <tr><td class="al">Incident Commander</td><td class="al">Reviewed By</td><td class="al">Date</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+    <h1>Methodology Note</h1>
+    <p>This record was generated by the Sale Fish Marketing and Consulting OT Incident Response Companion tool, using the containment decision logic and playbook library derived from the companion OT Cybersecurity Technical Reference document (Section 7). Regulatory deadline tracking reflects the tool's own understanding of current NERC CIP-008-6 and TSA Security Directive requirements as of the version date below and does not constitute legal or regulatory advice — confirm applicable requirements with your compliance function.</p>
+    <p class="note">Playbook library v1.1.0 (2026-11-21) · Deadline data v1.1.0 (2026-11-21)</p>
+  </body></html>

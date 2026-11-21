@@ -1,0 +1,109 @@
+﻿
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>OT Incident Record</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  <style>
+  body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { color: #1F3864; font-size: 22pt; margin-bottom: 4pt; }
+  h2 { color: #1F3864; font-size: 15pt; margin-top: 22pt; border-bottom: 2pt solid #1F3864; padding-bottom: 4pt; }
+  h3 { color: #2C5F8A; font-size: 11pt; margin-top: 14pt; }
+  .cover { text-align: center; margin-top: 90pt; }
+  .cover .company { font-size: 16pt; font-weight: bold; color: #1F3864; letter-spacing: 1pt; }
+  .cover .tagline { font-size: 11pt; color: #595959; font-style: italic; margin-bottom: 40pt; }
+  .cover .title { font-size: 24pt; font-weight: bold; color: #7B241C; }
+  .meta-table td { padding: 3pt 10pt 3pt 0; font-size: 10.5pt; }
+  .meta-label { color: #595959; }
+  table.report-table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt 0; }
+  table.report-table th { background: #1F3864; color: white; padding: 6pt 8pt; font-size: 9.5pt; text-align: left; }
+  table.report-table td { border: 1pt solid #cccccc; padding: 6pt 8pt; font-size: 9.5pt; }
+  .kpi-box { display: inline-block; border: 1pt solid #cccccc; padding: 8pt 14pt; margin: 4pt 8pt 4pt 0; text-align: center; }
+  .kpi-box .val { font-size: 16pt; font-weight: bold; color: #1F3864; }
+  .kpi-box .lbl { font-size: 8.5pt; color: #595959; text-transform: uppercase; }
+  .page-break { page-break-before: always; }
+  .note { font-size: 9.5pt; color: #595959; font-style: italic; }
+  .status-met { color: #2E7D32; font-weight: bold; }
+  .status-missed { color: #C0392B; font-weight: bold; }
+  .status-pending { color: #7F8C8D; }
+  .approval-table { border-collapse: collapse; margin-top: 20pt; width: 100%; }
+  .approval-table td { border-bottom: 1pt solid #999999; padding: 18pt 8pt 4pt 0; font-size: 10pt; }
+  .approval-table .al { color: #595959; font-size: 8.5pt; }
+</style></head>
+  <body>
+    <div class="cover">
+      <div class="company">SALE FISH MARKETING AND CONSULTING</div>
+      <div class="tagline">OT Cybersecurity Practice</div>
+      <div class="title">OT Incident Record</div>
+      <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">Unauthorized write command — Line 2 blending skid PLC</p>
+      <p style="font-size:11pt; color:#595959;">Report generated: 11/21/2026, 7:40:45 AM</p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Executive Summary</h1>
+    <div style="margin:10pt 0 14pt 0;">
+      <div class="kpi-box"><div class="val">CLOSED</div><div class="lbl">Status</div></div>
+      <div class="kpi-box"><div class="val">00:16:00</div><div class="lbl">Time to Containment Decision</div></div>
+      <div class="kpi-box"><div class="val">06:45:00</div><div class="lbl">Total Duration</div></div>
+    </div>
+    
+    <p>This incident, <strong>Unauthorized write command — Line 2 blending skid PLC</strong>, was identified on 10/14/2026, 9:20:00 AM
+     with M. Torres (Plant Manager) serving as Incident Commander.
+    The containment decision tree resolved to <strong>COORDINATE — Scheduled/Rapid Isolation Window with Operations</strong> (Severity: High) in 00:16:00.</p>
+    <p>The <strong>Unauthorized Control Command</strong> playbook was used to guide the response. No regulatory reporting applicability was recorded for this incident.</p>
+    <p>Incident status at report generation: <strong>CLOSED</strong> (closed 10/14/2026, 4:05:00 PM, total duration 06:45:00).</p>
+  
+
+    <table class="meta-table" style="margin-top:10pt;">
+      <tr><td class="meta-label">Incident Commander:</td><td>M. Torres (Plant Manager)</td><td class="meta-label">Safety Officer:</td><td>R. Patel (EHS)</td></tr>
+      <tr><td class="meta-label">Security Lead:</td><td>J. Kim (OT Security)</td><td class="meta-label">Identified:</td><td>10/14/2026, 9:20:00 AM</td></tr>
+    </table>
+    <p>OT monitoring alerted on a Modbus Write Multiple Registers command to the Line 2 blending skid PLC from 10.20.50.77, a laptop address not on the engineering workstation list. The ratio setpoint changed from 1.80 to 2.40. Operator noticed off-spec product at the analyzer at 09:12.</p>
+
+    <h2>Regulatory Reporting Deadline Status</h2>
+    <p class='note'>No regulatory reporting applicability was selected for this incident.</p>
+    <p class="note">This tool tracks your internal clock against the deadline you are responsible for meeting — it does not submit reports on your behalf. Confirm current requirements against the source before a real regulatory determination.</p>
+
+    <div class="page-break"></div>
+    <h1>Containment Decision</h1>
+    <table class="report-table"><tr><th>Time</th><th>Question</th><th>Answer</th></tr>
+    <tr><td>10/14/2026, 9:31:00 AM</td><td>Does the affected asset have a direct SIS / safety-function relationship?</td><td>NO</td></tr>
+  
+    <tr><td>10/14/2026, 9:33:00 AM</td><td>Can the asset be isolated without interrupting an active safety-relevant process?</td><td>YES</td></tr>
+  
+    <tr><td>10/14/2026, 9:36:00 AM</td><td>Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?</td><td>YES</td></tr>
+  </table>
+    <p><strong>Containment Decision:</strong> COORDINATE — Scheduled/Rapid Isolation Window with Operations (Severity: High)</p><p>This asset can be isolated, but its production dependency means isolation timing must be coordinated with operations rather than executed unilaterally.</p>
+
+    <div class="page-break"></div>
+    <h1>Playbook &amp; Response Actions</h1>
+    <p><strong>Playbook:</strong> Unauthorized Control Command (Trigger: Write / parameter-change command detected from an unexpected source)</p><p><strong>Owner:</strong> OT Engineering (Accountable), Security/SOC (Responsible)</p><h3>First Actions</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Confirm against the change-control record — treat as Critical by default given the consequence potential.</td><td><span class="status-met">✓ 10/14/2026, 9:40:00 AM</span></td></tr><tr><td>Do not wait for full triage before escalating — this trigger has direct physical-consequence potential.</td><td><span class="status-met">✓ 10/14/2026, 9:42:00 AM</span></td></tr></table><h3>Containment</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Run the containment decision tree immediately.</td><td><span class="status-met">✓ 10/14/2026, 9:36:00 AM</span></td></tr><tr><td>Tier 1/2 assets require a joint OT Engineering / Security decision before any isolation action.</td><td><span class="status-met">✓ 10/14/2026, 9:45:00 AM</span></td></tr></table><h3>Eradication</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Identify and remove the unauthorized access path.</td><td><span class="status-met">✓ 10/14/2026, 11:05:00 AM</span></td></tr><tr><td>Coordinate with the vendor if the issue is firmware- or logic-level.</td><td><span class="status-met">✓ 10/14/2026, 1:40:00 PM</span></td></tr></table><h3>Recovery</h3><table class="report-table"><tr><th>Step</th><th>Status</th></tr><tr><td>Restore control logic from the golden image after integrity verification.</td><td><span class="status-met">✓ 10/14/2026, 1:45:00 PM</span></td></tr><tr><td>Do not resume from the potentially-altered running state.</td><td><span class="status-met">✓ 10/14/2026, 3:30:00 PM</span></td></tr></table>
+
+    <div class="page-break"></div>
+    <h1>Post-Incident Review</h1>
+    <h3>Root Cause</h3>
+    <p>A contractor laptop on the packaging VLAN could reach the blending PLC on Modbus TCP. Nothing restricted which hosts may send write commands, and the contractor's work order did not separate HMI work from PLC changes.</p>
+    <h3>Lessons Learned</h3>
+    <p>Write-capable access to controllers must be limited to the engineering workstations. The alert reached the control room 8 minutes after the off-spec product was visible, so analyzer and OT monitoring alerts should go to the same console.</p>
+    <h3>Follow-Up Actions</h3>
+    <table class="report-table"><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th></tr>
+    <tr><td>Add a firewall rule allowing Modbus writes to Line 1–3 PLCs only from EWS-01 and EWS-02</td><td>J. Kim</td><td>2026-10-31</td><td>Complete</td></tr>
+  
+    <tr><td>Require contractor work orders to state whether PLC changes are in scope</td><td>M. Torres</td><td>2026-11-15</td><td>In Progress</td></tr>
+  
+    <tr><td>Route OT monitoring write alerts to the control room console</td><td>J. Kim</td><td>2026-11-30</td><td>Open</td></tr>
+  </table>
+
+    <div class="page-break"></div>
+    <h1>Full Timestamped Log</h1>
+    <table class="report-table"><tr><th>Time</th><th>Event</th></tr><tr><td>10/14/2026, 9:20:00 AM</td><td>Incident record created.</td></tr><tr><td>10/14/2026, 9:20:00 AM</td><td>Incident intake completed: "Unauthorized write command — Line 2 blending skid PLC"</td></tr><tr><td>10/14/2026, 9:20:00 AM</td><td>Incident Commander assigned: M. Torres (Plant Manager)</td></tr><tr><td>10/14/2026, 9:31:00 AM</td><td>Decision tree: "Does the affected asset have a direct SIS / safety-function relationship?" → NO</td></tr><tr><td>10/14/2026, 9:33:00 AM</td><td>Decision tree: "Can the asset be isolated without interrupting an active safety-relevant process?" → YES</td></tr><tr><td>10/14/2026, 9:36:00 AM</td><td>Decision tree: "Is the asset Tier 1/2 (per your asset criticality tiering) with an active production dependency?" → YES</td></tr><tr><td>10/14/2026, 9:36:00 AM</td><td>Containment decision: COORDINATE — Scheduled/Rapid Isolation Window with Operations (Severity: High)</td></tr><tr><td>10/14/2026, 9:38:00 AM</td><td>Playbook selected: "Unauthorized Control Command" (trigger: Write / parameter-change command detected from an unexpected source)</td></tr><tr><td>10/14/2026, 9:45:00 AM</td><td>Operations placed Line 2 blending in manual and restored the 1.80 ratio setpoint.</td></tr><tr><td>10/14/2026, 10:20:00 AM</td><td>Source traced to a contractor laptop on the packaging VLAN; contractor confirmed connecting for a scheduled HMI update but had no approval for PLC writes.</td></tr><tr><td>10/14/2026, 11:05:00 AM</td><td>Contractor laptop removed from the network; switch port disabled.</td></tr><tr><td>10/14/2026, 1:40:00 PM</td><td>PLC logic compared with the golden image: no logic changes, setpoint change only.</td></tr><tr><td>10/14/2026, 3:30:00 PM</td><td>Line 2 returned to automatic after QA released the batch hold.</td></tr><tr><td>10/14/2026, 4:05:00 PM</td><td>Incident closed.</td></tr></table>
+
+    <h2>Approval</h2>
+    <table class="approval-table">
+      <tr><td style="width:33%;">M. Torres (Plant Manager)</td><td style="width:33%;"></td><td style="width:33%;">November 21, 2026</td></tr>
+      <tr><td class="al">Incident Commander</td><td class="al">Reviewed By</td><td class="al">Date</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+    <h1>Methodology Note</h1>
+    <p>This record was generated by the Sale Fish Marketing and Consulting OT Incident Response Companion tool, using the containment decision logic and playbook library derived from the companion OT Cybersecurity Technical Reference document (Section 7). Regulatory deadline tracking reflects the tool's own understanding of current NERC CIP-008-6 and TSA Security Directive requirements as of the version date below and does not constitute legal or regulatory advice — confirm applicable requirements with your compliance function.</p>
+    <p class="note">Playbook library v1.1.0 (2026-11-21) · Deadline data v1.1.0 (2026-11-21)</p>
+  </body></html>
