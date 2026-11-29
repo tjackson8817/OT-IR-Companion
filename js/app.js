@@ -19,12 +19,14 @@ function newIncident() {
   return {
     id, name: "", description: "",
     createdAt: now, status: "active", closedAt: null,
+    intakeComplete: false,
     roles: { incidentCommander: "", safetyOfficer: "", securityLead: "" },
     applicability: { nerc: false, tsa: false },
+    // markedAt = when the clock started; reportedAt = when you recorded that the report was submitted
     deadlines: {
-      NERC_REPORTABLE: { markedAt: null },
-      NERC_ATTEMPTED: { markedAt: null },
-      TSA_PIPELINE: { markedAt: null },
+      NERC_REPORTABLE: { markedAt: null, reportedAt: null },
+      NERC_ATTEMPTED: { markedAt: null, reportedAt: null },
+      TSA_PIPELINE: { markedAt: null, reportedAt: null },
     },
     decisionTree: { path: [], outcome: null, resolvedAt: null },
     selectedPlaybookId: null,
@@ -43,19 +45,49 @@ function loadPortfolio() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      portfolio.incidents = parsed.incidents || {};
-      portfolio.activeId = parsed.activeId || null;
-      // migrate older incident records missing newer fields
-      Object.values(portfolio.incidents).forEach(inc => {
-        if (!inc.roles) inc.roles = { incidentCommander: "", safetyOfficer: "", securityLead: "" };
-        if (!inc.postIncident) inc.postIncident = { rootCause: "", lessonsLearned: "", followUps: [] };
-        if (inc.decisionTree.resolvedAt === undefined) inc.decisionTree.resolvedAt = null;
-        if (inc.playbookSelectedAt === undefined) inc.playbookSelectedAt = null;
+      portfolio.incidents = {};
+      Object.values(parsed.incidents || {}).forEach(r => {
+        const inc = normalizeIncident(r);
+        if (inc && inc.intakeComplete) portfolio.incidents[inc.id] = inc; // drop abandoned intake drafts
       });
+      portfolio.activeId = null;
     }
   } catch (e) {}
 }
 function activeIncident() { return portfolio.incidents[portfolio.activeId]; }
+
+/* Fill in missing fields and drop references the current library doesn't know,
+   so older, imported or hand-edited records can't break the app. */
+function normalizeIncident(raw) {
+  if (!raw || typeof raw !== "object" || !raw.id) return null;
+  const base = newIncident();
+  const inc = Object.assign(base, raw);
+  inc.id = String(raw.id);
+  if (!inc.createdAt || isNaN(new Date(inc.createdAt))) inc.createdAt = new Date().toISOString();
+  if (inc.status !== "closed") { inc.status = "active"; inc.closedAt = null; }
+  // Records from v1.0 have no intakeComplete flag; treat any named or logged record as started
+  if (raw.intakeComplete === undefined) inc.intakeComplete = !!(raw.name || (Array.isArray(raw.log) && raw.log.length > 1));
+  inc.roles = Object.assign({ incidentCommander: "", safetyOfficer: "", securityLead: "" }, raw.roles || {});
+  inc.applicability = Object.assign({ nerc: false, tsa: false }, raw.applicability || {});
+  const dl = {};
+  ["NERC_REPORTABLE", "NERC_ATTEMPTED", "TSA_PIPELINE"].forEach(k => {
+    const d = (raw.deadlines && raw.deadlines[k]) || {};
+    dl[k] = { markedAt: d.markedAt || null, reportedAt: d.reportedAt || null };
+  });
+  inc.deadlines = dl;
+  const dt = raw.decisionTree || {};
+  inc.decisionTree = {
+    path: Array.isArray(dt.path) ? dt.path : [],
+    outcome: CONTAINMENT_TREE.outcomes[dt.outcome] ? dt.outcome : null,
+    resolvedAt: CONTAINMENT_TREE.outcomes[dt.outcome] ? (dt.resolvedAt || null) : null,
+  };
+  if (!PLAYBOOKS.find(p => p.id === inc.selectedPlaybookId)) { inc.selectedPlaybookId = null; inc.playbookSelectedAt = null; }
+  if (!inc.playbookChecklist || typeof inc.playbookChecklist !== "object") inc.playbookChecklist = {};
+  const pi = raw.postIncident || {};
+  inc.postIncident = { rootCause: pi.rootCause || "", lessonsLearned: pi.lessonsLearned || "", followUps: Array.isArray(pi.followUps) ? pi.followUps : [] };
+  if (!Array.isArray(inc.log) || !inc.log.length) inc.log = [{ timestamp: inc.createdAt, text: "Incident record created." }];
+  return inc;
+}
 
 function logEvent(incident, text) {
   incident.log.push({ timestamp: new Date().toISOString(), text });
@@ -86,8 +118,8 @@ function renderDashboard() {
       <td>${new Date(inc.createdAt).toLocaleString()}</td>
       <td>${worst ? `<span class="risk-badge ${worst.badgeClass}">${worst.text}</span>` : '<span style="color:var(--text-muted);">—</span>'}</td>
       <td style="white-space:nowrap;">
-        <button class="btn btn-ghost btn-sm" data-action="open" data-id="${id}">Open</button>
-        <button class="btn btn-ghost btn-sm" data-action="delete" data-id="${id}">Delete</button>
+        <button class="btn btn-ghost btn-sm" data-action="open" data-id="${escAttr(id)}">Open</button>
+        <button class="btn btn-ghost btn-sm" data-action="delete" data-id="${escAttr(id)}">Delete</button>
       </td>
     `;
     tbody.appendChild(tr);
@@ -105,10 +137,13 @@ function worstDeadlineStatus(inc) {
   if (!statuses.length) return null;
   const missed = statuses.find(s => s.state === "missed");
   if (missed) return { badgeClass: "critical", text: `${missed.def.label.split("—")[0].trim()}: OVERDUE` };
+  const late = statuses.find(s => s.state === "late");
+  if (late) return { badgeClass: "high", text: `${late.def.label.split("—")[0].trim()}: REPORTED LATE` };
   const danger = statuses.find(s => s.state === "danger");
   if (danger) return { badgeClass: "high", text: `${danger.def.label.split("—")[0].trim()}: ${danger.remainingText}` };
   const warn = statuses.find(s => s.state === "warn");
   if (warn) return { badgeClass: "medium", text: `${warn.def.label.split("—")[0].trim()}: ${warn.remainingText}` };
+  if (statuses.every(s => s.state === "met")) return { badgeClass: "closed", text: "All reports filed on time" };
   return { badgeClass: "closed", text: "Deadlines OK" };
 }
 
@@ -116,7 +151,8 @@ function worstDeadlineStatus(inc) {
 function renderProgramMetrics() {
   const incidents = Object.values(portfolio.incidents);
   const el = document.getElementById("program-metrics");
-  if (!incidents.length) { el.innerHTML = ""; return; }
+  // Program-level figures need at least two incidents to mean anything
+  if (incidents.length < 2) { el.innerHTML = ""; return; }
 
   const withDecision = incidents.filter(i => i.decisionTree.resolvedAt);
   const avgDecisionMs = withDecision.length
@@ -129,12 +165,14 @@ function renderProgramMetrics() {
     severityCounts[sev] = (severityCounts[sev] || 0) + 1;
   });
 
+  // Compliance counts deadlines that are decided: reported (on time or late) or overdue.
+  // Clocks still running with no report yet are left out until they resolve.
   let deadlineTotal = 0, deadlineMet = 0, deadlineMissed = 0;
   incidents.forEach(i => {
     computeDeadlineStatuses(i).forEach(s => {
-      if (!s.markedAt) return;
+      if (!s.markedAt || !["met", "late", "missed"].includes(s.state)) return;
       deadlineTotal++;
-      if (s.state === "missed") deadlineMissed++; else deadlineMet++;
+      if (s.state === "met") deadlineMet++; else deadlineMissed++;
     });
   });
 
@@ -152,7 +190,7 @@ function renderProgramMetrics() {
       <div class="panel-header"><div><span class="panel-eyebrow">Program Metrics</span><h2>Across All Incidents (${incidents.length})</h2></div></div>
       <div class="kpi-row">
         <div class="kpi-card"><div class="kpi-label">Avg. Time to Containment Decision</div><div class="kpi-value cyan">${avgDecisionMs !== null ? formatDuration(avgDecisionMs) : "—"}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Deadline Compliance</div><div class="kpi-value ${deadlineMissed > 0 ? 'red' : 'green'}">${deadlineTotal ? Math.round((deadlineMet / deadlineTotal) * 100) + "%" : "—"}</div><div class="kpi-label">${deadlineMet}/${deadlineTotal} met</div></div>
+        <div class="kpi-card"><div class="kpi-label">Deadline Compliance</div><div class="kpi-value ${deadlineMissed > 0 ? 'red' : 'green'}">${deadlineTotal ? Math.round((deadlineMet / deadlineTotal) * 100) + "%" : "—"}</div><div class="kpi-label">${deadlineMet}/${deadlineTotal} reported on time</div></div>
         <div class="kpi-card"><div class="kpi-label">Most Common Playbook</div><div class="kpi-value" style="font-size:15px;">${topPlaybook ? esc(topPlaybook[0]) + ` (${topPlaybook[1]})` : "—"}</div></div>
         <div class="kpi-card"><div class="kpi-label">By Severity</div><div class="kpi-value" style="font-size:13px;">${Object.entries(severityCounts).map(([s,c]) => `${esc(s)}: ${c}`).join(" · ") || "—"}</div></div>
       </div>
@@ -161,8 +199,10 @@ function renderProgramMetrics() {
 }
 
 function openIncident(id) {
+  if (!portfolio.incidents[id]) return;
   portfolio.activeId = id;
   savePortfolio();
+  if (!portfolio.incidents[id].intakeComplete) { renderIntake(); showScreen("intake"); return; }
   showScreen("workspace");
   renderWorkspace();
   startTicking();
@@ -207,10 +247,12 @@ function commitIntakeAndStart() {
   inc.applicability.nerc = document.getElementById("check-nerc").checked;
   inc.applicability.tsa = document.getElementById("check-tsa").checked;
 
+  if (!inc.name) { alert("Give the incident a short name first."); return; }
   if (inc.applicability.tsa && !inc.deadlines.TSA_PIPELINE.markedAt) {
     inc.deadlines.TSA_PIPELINE.markedAt = inc.createdAt;
-    logEvent(inc, "TSA Pipeline reporting clock started automatically at incident identification (24-hour deadline).");
+    logEvent(inc, `TSA Pipeline reporting clock started automatically at incident identification (${DEADLINE_DEFINITIONS.TSA_PIPELINE.hours}-hour deadline).`);
   }
+  inc.intakeComplete = true;
   logEvent(inc, `Incident intake completed: "${inc.name || "(unnamed)"}"`);
   if (inc.roles.incidentCommander) logEvent(inc, `Incident Commander assigned: ${inc.roles.incidentCommander}`);
   savePortfolio();
@@ -249,20 +291,59 @@ function renderWorkspace() {
 function markNercReportable() {
   const inc = activeIncident();
   inc.deadlines.NERC_REPORTABLE.markedAt = new Date().toISOString();
-  logEvent(inc, "Marked as NERC CIP-008-6 Reportable Cyber Security Incident — 1-hour E-ISAC/CISA notification clock started.");
+  logEvent(inc, "Marked as NERC CIP-008 Reportable Cyber Security Incident — 1-hour E-ISAC/CISA notification clock started.");
   savePortfolio();
   renderWorkspace();
 }
 function markNercAttempted() {
   const inc = activeIncident();
   inc.deadlines.NERC_ATTEMPTED.markedAt = new Date().toISOString();
-  logEvent(inc, "Marked as NERC CIP-008-6 Attempted Compromise — end-of-next-calendar-day notification clock started.");
+  logEvent(inc, "Marked as NERC CIP-008 Attempted Compromise — end-of-next-calendar-day notification clock started.");
   savePortfolio();
   renderWorkspace();
 }
+/* Record that a regulatory report was submitted. The time defaults to now and can be
+   corrected (e.g. when logging a report that was filed a little earlier). */
+function markReported(key) {
+  const inc = activeIncident();
+  const def = DEADLINE_DEFINITIONS[key];
+  const d = inc.deadlines[key];
+  if (!d.markedAt) return;
+  const pad = n => String(n).padStart(2, "0");
+  const n = new Date();
+  const dflt = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())} ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+  const input = prompt(`When was the report submitted for:\n${def.label}?\n\nEnter local date and time (YYYY-MM-DD HH:MM).`, dflt);
+  if (input === null) return;
+  const m = input.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})$/);
+  const when = m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
+  if (!when || isNaN(when)) { alert("Couldn't read that date and time. Use the format YYYY-MM-DD HH:MM."); return; }
+  if (when > new Date(Date.now() + 60000)) { alert("The report time can't be in the future."); return; }
+  if (when < new Date(new Date(d.markedAt).getTime() - 60000)) { alert("The report time can't be before the clock started."); return; }
+  // Accepting the suggested time means "now"; never record a time before the clock started
+  let rep = input.trim() === dflt ? new Date() : when;
+  if (rep < new Date(d.markedAt)) rep = new Date(d.markedAt);
+  d.reportedAt = rep.toISOString();
+  const st = computeOneDeadline(inc, key);
+  logEvent(inc, `Report submitted for ${def.label} at ${rep.toLocaleString()} — ${st.state === "met" ? "on time" : "after the deadline"}.`);
+  savePortfolio();
+  renderWorkspace();
+}
+
+function undoReported(key) {
+  const inc = activeIncident();
+  const def = DEADLINE_DEFINITIONS[key];
+  if (!confirm(`Remove the recorded submission for ${def.label}? The deadline clock will show as running or overdue again.`)) return;
+  inc.deadlines[key].reportedAt = null;
+  logEvent(inc, `Recorded submission removed for ${def.label}.`);
+  savePortfolio();
+  renderWorkspace();
+}
+
 function toggleCloseIncident() {
   const inc = activeIncident();
   if (inc.status === "active") {
+    const open = computeDeadlineStatuses(inc).filter(s => s.markedAt && !s.reportedAt);
+    if (open.length && !confirm(`${open.length} reporting deadline(s) have no submission recorded:\n- ${open.map(s => s.def.label).join("\n- ")}\n\nClose the incident anyway? You can still record the submission afterwards.`)) return;
     inc.status = "closed";
     inc.closedAt = new Date().toISOString();
     logEvent(inc, "Incident closed.");
@@ -291,8 +372,9 @@ function computeDeadlineStatuses(inc) {
 function computeOneDeadline(inc, key) {
   const def = DEADLINE_DEFINITIONS[key];
   const markedAt = inc.deadlines[key].markedAt;
+  const reportedAt = inc.deadlines[key].reportedAt || null;
   if (!markedAt) {
-    return { key, def, applicable: true, markedAt: null, state: "pending", remainingText: "Not yet triggered" };
+    return { key, def, applicable: true, markedAt: null, reportedAt: null, state: "pending", remainingText: "Not yet triggered" };
   }
   const start = new Date(markedAt);
   let deadline;
@@ -302,6 +384,15 @@ function computeOneDeadline(inc, key) {
     deadline.setHours(23, 59, 59, 999);
   } else {
     deadline = new Date(start.getTime() + def.hours * 3600 * 1000);
+  }
+  // Once a submission is recorded the clock stops: on time ("met") or after the deadline ("late")
+  if (reportedAt) {
+    const rep = new Date(reportedAt);
+    const onTime = rep <= deadline;
+    return {
+      key, def, applicable: true, markedAt, reportedAt, deadline, state: onTime ? "met" : "late",
+      remainingText: onTime ? "Reported on time" : `Reported ${formatDuration(rep - deadline)} late`,
+    };
   }
   const now = new Date();
   const totalMs = deadline - start;
@@ -315,8 +406,8 @@ function computeOneDeadline(inc, key) {
   else state = "ok";
 
   return {
-    key, def, applicable: true, markedAt, deadline, state,
-    remainingText: remainingMs <= 0 ? "OVERDUE" : formatDuration(remainingMs),
+    key, def, applicable: true, markedAt, reportedAt: null, deadline, state,
+    remainingText: remainingMs <= 0 ? "OVERDUE — no report recorded" : formatDuration(remainingMs),
   };
 }
 
@@ -341,7 +432,10 @@ function renderDeadlineStrip() {
   // Elapsed-time chip (item #3) — always shown in the workspace
   const elapsedChip = document.createElement("div");
   elapsedChip.className = "deadline-chip ok";
-  elapsedChip.innerHTML = `<span class="dl-label">Elapsed Since Identification</span><span class="dl-clock">${formatDuration(new Date() - new Date(inc.createdAt))}</span>`;
+  // A closed incident shows its total duration instead of a clock that keeps running
+  elapsedChip.innerHTML = inc.status === "closed" && inc.closedAt
+    ? `<span class="dl-label">Total Duration (Closed)</span><span class="dl-clock">${formatDuration(new Date(inc.closedAt) - new Date(inc.createdAt))}</span>`
+    : `<span class="dl-label">Elapsed Since Identification</span><span class="dl-clock">${formatDuration(new Date() - new Date(inc.createdAt))}</span>`;
   strip.appendChild(elapsedChip);
 
   if (inc.decisionTree.resolvedAt) {
@@ -360,8 +454,14 @@ function renderDeadlineStrip() {
 
   statuses.forEach(s => {
     const chip = document.createElement("div");
-    chip.className = "deadline-chip " + (s.markedAt ? s.state : "pending");
-    chip.innerHTML = `<span class="dl-label">${esc(s.def.label)}</span><span class="dl-clock">${s.markedAt ? s.remainingText : "Not triggered"}</span>`;
+    const cls = !s.markedAt ? "pending" : s.state === "met" ? "ok" : s.state === "late" ? "missed" : s.state;
+    chip.className = "deadline-chip " + cls;
+    const action = !s.markedAt ? "" : s.reportedAt
+      ? `<button class="dl-action" data-undo="${s.key}" title="Remove the recorded submission">Undo</button>`
+      : `<button class="dl-action" data-report="${s.key}">Mark Reported</button>`;
+    chip.innerHTML = `<span class="dl-label">${esc(s.def.label)}</span><span class="dl-clock">${s.markedAt ? esc(s.remainingText) : "Not triggered"}</span>${action}`;
+    const rb = chip.querySelector("[data-report]"); if (rb) rb.addEventListener("click", () => markReported(s.key));
+    const ub = chip.querySelector("[data-undo]"); if (ub) ub.addEventListener("click", () => undoReported(s.key));
     strip.appendChild(chip);
   });
 
@@ -374,7 +474,7 @@ function checkDeadlineAlerts(inc, statuses) {
   const prevStates = deadlineAlertState[inc.id] || {};
   let anyDanger = false;
   statuses.forEach(s => {
-    if (!s.markedAt) return;
+    if (!s.markedAt || s.reportedAt) return;
     if (s.state === "danger" || s.state === "missed") anyDanger = true;
     const prev = prevStates[s.key];
     if (prev !== s.state && (s.state === "danger" || s.state === "missed")) {
@@ -837,12 +937,19 @@ function importJSONFile(file) {
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
-      if (data.incidents) { Object.assign(portfolio.incidents, data.incidents); }
-      else if (data.id) { portfolio.incidents[data.id] = data; }
+      let incoming;
+      if (data && data.incidents && typeof data.incidents === "object") incoming = Object.values(data.incidents);
+      else if (data && data.id) incoming = [data];
       else { alert("This file doesn't look like a valid incident export."); return; }
+      let count = 0;
+      incoming.forEach(r => {
+        const inc = normalizeIncident(r);
+        if (inc && inc.intakeComplete) { portfolio.incidents[inc.id] = inc; count++; }
+      });
+      if (!count) { alert("No valid incidents were found in this file."); return; }
       savePortfolio();
       renderDashboard();
-      alert("Import complete.");
+      alert(`Import complete: ${count} incident(s).`);
     } catch (e) { alert("Could not read this file as valid JSON: " + e.message); }
   };
   reader.readAsText(file);
@@ -871,7 +978,15 @@ function initApp() {
   showScreen("dashboard");
 
   document.getElementById("btn-new-incident").addEventListener("click", openNewIncidentIntake);
-  document.getElementById("btn-intake-cancel").addEventListener("click", () => { showScreen("dashboard"); renderDashboard(); });
+  document.getElementById("btn-intake-cancel").addEventListener("click", () => {
+    // Discard a new incident whose intake was never completed, so no blank record is left behind
+    const inc = activeIncident();
+    if (inc && !inc.intakeComplete) delete portfolio.incidents[inc.id];
+    portfolio.activeId = null;
+    savePortfolio();
+    showScreen("dashboard");
+    renderDashboard();
+  });
   document.getElementById("btn-intake-start").addEventListener("click", commitIntakeAndStart);
   ["input-incident-name", "input-incident-desc", "input-ic", "input-safety-officer", "input-security-lead"].forEach(id => {
     document.getElementById(id).addEventListener("input", () => {

@@ -191,3 +191,8 @@ table.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border-s
 .kpi-value.cyan { color: var(--accent-cyan); }
 .kpi-value.red { color: var(--accent-red); }
 .kpi-value.green { color: var(--accent-green); }
+
+/* v1.1: record a submitted report from the deadline chip */
+.deadline-chip .dl-action { align-self: flex-start; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-subtle); background: var(--bg-panel-raised); color: var(--text-primary); cursor: pointer; }
+.deadline-chip .dl-action:hover { border-color: var(--text-secondary); }

@@ -4,13 +4,14 @@
 
    Reused and expanded from the companion OT Cybersecurity Technical
    Reference document (Section 7.6) and its Incident Playbook Index
-   workbook tab. Six scenarios, organized by trigger condition — during
+   workbook tab. Six trigger-based scenarios plus a generic fallback,
+   organized by trigger condition — during
    an actual incident you start from what you're seeing, not a playbook
    name.
    ===================================================================== */
 
-const PLAYBOOK_VERSION = "1.0.0";
-const PLAYBOOK_DATE = "2026-07-21";
+const PLAYBOOK_VERSION = "1.1.0";
+const PLAYBOOK_DATE = "2026-11-21";
 
 const PLAYBOOKS = [
   {
@@ -154,12 +155,12 @@ const PLAYBOOKS = [
     name: "Generic First Response (No Clean Match)",
     initialSeverity: "Assess using the containment decision tree outcome",
     firstActions: [
-      "Do not force this into one of the other five playbooks if it genuinely doesn't fit — a bad-fit playbook can misdirect the response.",
+      "Do not force this into one of the other six playbooks if it genuinely doesn't fit — a bad-fit playbook can misdirect the response.",
       "Confirm the containment decision tree has been completed for this incident; its outcome is your primary guidance until a better-matched playbook is identified.",
     ],
     containment: [
       "Follow the containment decision tree outcome exactly as given — it does not depend on which specific playbook applies.",
-      "If new information emerges that matches one of the five specific playbooks, switch to it and note the change in the log.",
+      "If new information emerges that matches one of the six specific playbooks, switch to it and note the change in the log.",
     ],
     eradication: [
       "Coordinate with OT Engineering and, where applicable, the vendor/OEM to determine root cause before declaring eradication complete.",

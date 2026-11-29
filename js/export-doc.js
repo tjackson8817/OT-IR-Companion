@@ -37,14 +37,20 @@ function buildExecSummary(inc, deadlineStatuses) {
     : "not yet resolved";
   const pb = inc.selectedPlaybookId ? PLAYBOOKS.find(p => p.id === inc.selectedPlaybookId) : null;
 
-  const missedDeadlines = deadlineStatuses.filter(s => s.markedAt && s.state === "missed");
-  const activeDeadlines = deadlineStatuses.filter(s => s.markedAt && s.state !== "missed");
+  const triggered = deadlineStatuses.filter(s => s.markedAt);
+  const missedDeadlines = triggered.filter(s => s.state === "missed");
+  const lateDeadlines = triggered.filter(s => s.state === "late");
+  const metDeadlines = triggered.filter(s => s.state === "met");
+  const runningDeadlines = triggered.filter(s => !s.reportedAt && s.state !== "missed");
   let deadlineSentence = "No regulatory reporting applicability was recorded for this incident.";
   if (deadlineStatuses.length) {
-    if (missedDeadlines.length) {
-      deadlineSentence = `${missedDeadlines.length} regulatory reporting deadline(s) were missed: ${missedDeadlines.map(s => s.def.label).join("; ")}.`;
-    } else if (activeDeadlines.length) {
-      deadlineSentence = `All triggered regulatory reporting deadlines (${activeDeadlines.map(s => s.def.label).join("; ")}) were on track as of report generation.`;
+    if (triggered.length) {
+      const parts = [];
+      if (metDeadlines.length) parts.push(`reported on time: ${metDeadlines.map(s => s.def.label).join("; ")}`);
+      if (lateDeadlines.length) parts.push(`reported after the deadline: ${lateDeadlines.map(s => s.def.label).join("; ")}`);
+      if (missedDeadlines.length) parts.push(`past the deadline with no report recorded: ${missedDeadlines.map(s => s.def.label).join("; ")}`);
+      if (runningDeadlines.length) parts.push(`still within the deadline, not yet reported: ${runningDeadlines.map(s => s.def.label).join("; ")}`);
+      deadlineSentence = `Regulatory reporting status at report generation — ${parts.join(" · ")}.`;
     } else {
       deadlineSentence = "Regulatory reporting applicability was recorded, but no determination had been made to start a deadline clock as of report generation.";
     }
@@ -68,8 +74,10 @@ function exportIncidentReport() {
   const deadlineRows = deadlineStatuses.map(s => {
     let statusHtml;
     if (!s.markedAt) statusHtml = `<span class="status-pending">Not triggered</span>`;
-    else if (s.state === "missed") statusHtml = `<span class="status-missed">MISSED — deadline was ${s.deadline.toLocaleString()}</span>`;
-    else statusHtml = `<span class="status-met">On track — ${s.remainingText} remaining, due ${s.deadline.toLocaleString()}</span>`;
+    else if (s.state === "met") statusHtml = `<span class="status-met">Reported on time — submitted ${new Date(s.reportedAt).toLocaleString()} (due ${s.deadline.toLocaleString()})</span>`;
+    else if (s.state === "late") statusHtml = `<span class="status-missed">Reported late — submitted ${new Date(s.reportedAt).toLocaleString()}, ${esc(s.remainingText.replace(/^Reported /, ""))} after the deadline of ${s.deadline.toLocaleString()}</span>`;
+    else if (s.state === "missed") statusHtml = `<span class="status-missed">OVERDUE — no report recorded; deadline was ${s.deadline.toLocaleString()}</span>`;
+    else statusHtml = `<span class="status-pending">Running — ${s.remainingText} remaining, due ${s.deadline.toLocaleString()}; no report recorded yet</span>`;
     return `<tr><td>${esc(s.def.label)}</td><td>${s.markedAt ? new Date(s.markedAt).toLocaleString() : "—"}</td><td>${statusHtml}</td><td>${esc(s.def.sourceNote)}</td></tr>`;
   }).join("");
 
